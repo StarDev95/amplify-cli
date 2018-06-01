@@ -4,7 +4,7 @@ type User @model {
 }
 type Post @model {
     id: ID!
-    title: String!
+    title: String! @search
     rating: Int!
-    tags: [String]
+    tags: [String] @search
 }
