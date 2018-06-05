@@ -1,4 +1,8 @@
-node_modules/
-packages/awsmobile-cli/awsmobile/backend/
-packages/awsmobile-cli/awsmobile/.config/
-packages/awsmobile-cli/awsmobile/#current-cloud-backend
+**/.DS_Store
+node_modules
+lerna-debug.log
+npm-debug.log
+coverage
+.nyc_output
+yarn.lock
+package.lock
