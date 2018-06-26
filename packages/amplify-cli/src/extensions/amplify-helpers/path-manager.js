@@ -1,5 +1,6 @@
 const path = require('path');
 const fs = require('fs');
+const homedir = require('os').homedir();
 const amplifyCLIConstants = require('./constants.js');
 
 /* Helpers */
@@ -38,6 +39,10 @@ function searchProjectRootPath() {
   return result;
 }
 
+function getHomeDotAmplifyDirPath(){
+  return path.join(homedir, amplifyCLIConstants.DotAmplifyDirName);
+}
+
 // ///////////////////level 0
 function getAmplifyDirPath(projectPath) {
   if (!projectPath) {
@@ -46,7 +51,7 @@ function getAmplifyDirPath(projectPath) {
   if (projectPath) {
     return path.normalize(path.join(
       projectPath,
-      amplifyCLIConstants.amplifyCLIDirName,
+      amplifyCLIConstants.AmplifyCLIDirName,
     ));
   }
   throw new Error('you are not working inside a valid amplify project');
@@ -121,6 +126,7 @@ function getCurentBackendCloudamplifyMetaFilePath(projectPath) {
 
 module.exports = {
   searchProjectRootPath,
+  getHomeDotAmplifyDirPath,
   getAmplifyDirPath,
   getDotConfigDirPath,
   getBackendDirPath,
