@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const S3 = require('../src/aws-utils/aws-s3');
 const Cloudformation = require('../src/aws-utils/aws-cfn');
-const providerName = require('../constants').ProviderName;
+const providerName = require('./constants').ProviderName;
 
 const nestedStackFileName = 'nested-cloudformation-stack.yml';
 
