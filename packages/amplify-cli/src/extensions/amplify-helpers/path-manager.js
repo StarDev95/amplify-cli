@@ -1,5 +1,6 @@
 const path = require('path');
 const fs = require('fs');
+const homedir = require('os').homedir();
 const amplifyCLIConstants = require('./constants.js');
 
 /* Helpers */
@@ -7,7 +8,7 @@ const amplifyCLIConstants = require('./constants.js');
 function projectPathValidate(projectPath) {
   let isGood = false;
   if (fs.existsSync(projectPath)) {
-    const dotamplifyDirPath = getamplifyDirPath(projectPath);
+    const dotamplifyDirPath = getAmplifyDirPath(projectPath);
     const infoSubDirPath = getDotConfigDirPath(projectPath);
 
     isGood = fs.existsSync(dotamplifyDirPath) &&
@@ -38,15 +39,19 @@ function searchProjectRootPath() {
   return result;
 }
 
+function getHomeDotAmplifyDirPath(){
+  return path.join(homedir, amplifyCLIConstants.DotAmplifyDirName);
+}
+
 // ///////////////////level 0
-function getamplifyDirPath(projectPath) {
+function getAmplifyDirPath(projectPath) {
   if (!projectPath) {
     projectPath = searchProjectRootPath();
   }
   if (projectPath) {
     return path.normalize(path.join(
       projectPath,
-      amplifyCLIConstants.amplifyCLIDirName,
+      amplifyCLIConstants.AmplifyCLIDirName,
     ));
   }
   throw new Error('you are not working inside a valid amplify project');
@@ -55,23 +60,36 @@ function getamplifyDirPath(projectPath) {
 // ///////////////////level 1
 function getDotConfigDirPath(projectPath) {
   return path.normalize(path.join(
-    getamplifyDirPath(projectPath),
+    getAmplifyDirPath(projectPath),
     amplifyCLIConstants.DotConfigamplifyCLISubDirName,
   ));
 }
 
 function getBackendDirPath(projectPath) {
   return path.normalize(path.join(
-    getamplifyDirPath(projectPath),
+    getAmplifyDirPath(projectPath),
     amplifyCLIConstants.BackendamplifyCLISubDirName,
   ));
 }
 
 function getCurrentCloudBackendDirPath(projectPath) {
   return path.normalize(path.join(
-    getamplifyDirPath(projectPath),
+    getAmplifyDirPath(projectPath),
     amplifyCLIConstants.CurrentCloudBackendamplifyCLISubDirName,
   ));
+}
+
+function getAmplifyRcFilePath(projectPath){
+  if (!projectPath) {
+    projectPath = searchProjectRootPath();
+  }
+  if (projectPath) {
+    return path.normalize(path.join(
+      projectPath,
+      '.amplifyrc',
+    ));
+  }
+  throw new Error('you are not working inside a valid amplify project');
 }
 
 
@@ -91,7 +109,7 @@ function getPluginConfigFilePath(projectPath) {
   ));
 }
 
-function getamplifyMetaFilePath(projectPath) {
+function getAmplifyMetaFilePath(projectPath) {
   return path.normalize(path.join(
     getBackendDirPath(projectPath),
     amplifyCLIConstants.amplifyMetaFileName,
@@ -108,12 +126,14 @@ function getCurentBackendCloudamplifyMetaFilePath(projectPath) {
 
 module.exports = {
   searchProjectRootPath,
-  getamplifyDirPath,
+  getHomeDotAmplifyDirPath,
+  getAmplifyDirPath,
   getDotConfigDirPath,
   getBackendDirPath,
+  getAmplifyRcFilePath,
   getProjectConfigFilePath,
   getCurrentCloudBackendDirPath,
   getPluginConfigFilePath,
-  getamplifyMetaFilePath,
+  getAmplifyMetaFilePath,
   getCurentBackendCloudamplifyMetaFilePath,
 };
