@@ -6,8 +6,11 @@ import fs = require('fs');
 const validSchema = `type Post @model {
     id: ID!
     title: String!
-    rating: Int!
-    tags: [String]
+    upvotes: Int
+    downvotes: Int
+    percantageUp: Float
+    comments: [String]
+    isPublished: Boolean
 }`;
 
 const transformer = new GraphQLTransform({
