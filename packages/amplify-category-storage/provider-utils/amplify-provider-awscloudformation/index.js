@@ -27,7 +27,7 @@ function copyCfnTemplate(context, category, options, cfnFilename) {
   return context.amplify.copyBatch(context, copyJobs, options);
 }
 
-function addResource(context, category, service) {
+function addResource(context, category, service, options) {
   let answers;
   serviceMetadata = JSON.parse(fs.readFileSync(`${__dirname}/../supported-services.json`))[service];
   const { cfnFilename, defaultValuesFilename, serviceWalkthroughFilename } = serviceMetadata;
@@ -36,8 +36,13 @@ function addResource(context, category, service) {
     .then((result) => {
       answers = result;
       copyCfnTemplate(context, category, answers, cfnFilename);
-    })
-    .then(() => answers.resourceName);
+      context.amplify.updateamplifyMetaAfterResourceAdd(
+        category,
+        answers.resourceName,
+        options,
+      );
+      return answers.resourceName;
+    });
 }
 
 module.exports = { addResource };
