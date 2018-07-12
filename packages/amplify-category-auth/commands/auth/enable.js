@@ -8,8 +8,7 @@ module.exports = {
   name: subcommand,
   run: async (context) => {
     const { amplify } = context;
-    const configure = context.parameters.options.configure ? '-configure' : '';
-    const servicesMetadata = JSON.parse(fs.readFileSync(`${__dirname}/../../provider-utils/supported-services${configure}.json`));
+    const servicesMetadata = JSON.parse(fs.readFileSync(`${__dirname}/../../provider-utils/supported-services.json`));
 
     const existingAuth = amplify.getProjectDetails().amplifyMeta.auth || {};
 
@@ -28,7 +27,7 @@ module.exports = {
           context.print.error('Provider not configured for this category');
           return;
         }
-        return providerController.addResource(context, category, result.service, configure);
+        return providerController.addResource(context, category, result.service);
       })
       .then((resourceName) => {
         amplify.updateamplifyMetaAfterResourceAdd(category, resourceName, options);
