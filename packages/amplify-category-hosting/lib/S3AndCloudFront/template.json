@@ -30,12 +30,10 @@
                 },
                 "CorsConfiguration": {
                     "CorsRules" : [ {
-                        "AllowedHeaders" : [ "*" ],
-                        "AllowedMethods" : [ "GET", "PUT", "HEAD", "POST", "DELETE" ],
+                        "AllowedHeaders" : [ "Authorization" ],
+                        "AllowedMethods" : [ "GET"],
                         "AllowedOrigins" : [ "*" ],
-                        "ExposedHeaders" : [ ],
-                        "Id" : "default-CorsRules",
-                        "MaxAge" : 1000
+                        "MaxAge" : 3000
                     } ]
                 }
             },
