@@ -49,8 +49,8 @@ async function enableChannel(context) {
   const params = {
     ApplicationId: context.exeInfo.serviceMeta.output.Id,
     GCMChannelRequest: {
-      ApiKey: answers.ApiKey,
       Enabled: true,
+      ...answers
     },
   };
   return new Promise((resolve, reject) => {
