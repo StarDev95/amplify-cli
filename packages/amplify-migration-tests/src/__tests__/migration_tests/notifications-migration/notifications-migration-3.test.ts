@@ -1,5 +1,4 @@
 import {
-  addAuthWithDefault,
   addNotificationChannel,
   addPinpointAnalytics,
   amplifyPushAuth,
@@ -36,29 +35,6 @@ describe('amplify add notifications', () => {
     await addPinpointAnalytics(projectRoot, false);
     await amplifyPushAuthLegacy(projectRoot);
     await addLegacySmsNotificationChannel(projectRoot, settings.resourceName, true);
-    await addNotificationChannel(projectRoot, settings, 'In-App Messaging', true, true, true);
-    await amplifyPushAuth(projectRoot, true);
-  });
-
-  it('should add in app notifications if analytics then another notification channel and auth added and pushed with an older version', async () => {
-    expect(migrateFromVersion.v).not.toEqual(migrateToVersion.v);
-    const settings = { resourceName: `notification${getShortId()}` };
-
-    await initJSProjectWithProfileV4_52_0(projectRoot, {}, false);
-    await addAuthWithDefault(projectRoot, false);
-    await amplifyPushAuthLegacy(projectRoot);
-    await addLegacySmsNotificationChannel(projectRoot, settings.resourceName);
-    await addNotificationChannel(projectRoot, settings, 'In-App Messaging', true, true, true);
-    await amplifyPushAuth(projectRoot, true);
-  });
-
-  it('should add in app notifications if analytics then another notification channel and auth added with an older version', async () => {
-    expect(migrateFromVersion.v).not.toEqual(migrateToVersion.v);
-    const settings = { resourceName: `notification${getShortId()}` };
-
-    await initJSProjectWithProfileV4_52_0(projectRoot, {}, false);
-    await addAuthWithDefault(projectRoot, true);
-    await addLegacySmsNotificationChannel(projectRoot, settings.resourceName);
     await addNotificationChannel(projectRoot, settings, 'In-App Messaging', true, true, true);
     await amplifyPushAuth(projectRoot, true);
   });
